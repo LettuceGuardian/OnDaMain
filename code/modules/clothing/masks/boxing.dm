@@ -84,6 +84,10 @@ GLOBAL_LIST_INIT(balaclava_options, list(
 	w_class = WEIGHT_CLASS_SMALL
 	actions_types = list(/datum/action/item_action/adjust)
 
+/obj/item/clothing/mask/floortilebalaclava/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/adjust_fishing_difficulty, -5) //tacticool
+
 /obj/item/clothing/mask/floortilebalaclava/attack_self(mob/user)
 	adjust_visor(user)
 
@@ -111,6 +115,7 @@ GLOBAL_LIST_INIT(balaclava_options, list(
 	flags_inv = HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
 	w_class = WEIGHT_CLASS_SMALL
 	alternate_worn_layer = LOW_FACEMASK_LAYER
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR
 
 /obj/item/clothing/mask/luchador/Initialize(mapload)
 	. = ..()
